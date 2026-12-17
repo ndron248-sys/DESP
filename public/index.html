@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#5865f2">
+<title>DESP — общайся свободно</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--panel2:#f0f2f8;--text:#171a2b;--muted:#777d91;--line:#e7e9f1;--accent:#5865f2;--accent2:#7782ff;--bubble:#edf0ff;--shadow:0 12px 40px #1c24500d;--green:#25b77a;--danger:#e45466}
+body.dark{--bg:#111522;--panel:#191f30;--panel2:#222a3e;--text:#f2f4ff;--muted:#9ba3ba;--line:#2c354b;--accent:#818cff;--accent2:#9ca5ff;--bubble:#2a3354;--shadow:0 12px 40px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;height:100dvh;overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer} .hidden{display:none!important}
+#auth{height:100dvh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 15%,#8790ff30,transparent 35%),radial-gradient(circle at 80% 85%,#36c6b330,transparent 35%),var(--bg)}
+.auth-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800;letter-spacing:-1px}.brand-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#8d58ee);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800;box-shadow:0 8px 20px #5865f244}.auth-card h1{font-size:26px;margin:28px 0 7px}.sub{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}.field{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:14px 15px;border-radius:13px;outline:none;margin:6px 0}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5865f21c}.primary{border:0;color:#fff;background:linear-gradient(135deg,var(--accent),#7d63ed);font-weight:700;border-radius:13px;padding:14px 18px;width:100%;margin-top:12px;box-shadow:0 8px 18px #5865f233}.switch-auth{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}.link{border:0;background:none;color:var(--accent);font-weight:700;padding:4px}
+#app{height:100dvh;display:grid;grid-template-columns:260px minmax(0,1fr);padding:14px;gap:14px;max-width:1600px;margin:auto}.sidebar,.main{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);min-height:0;overflow:hidden}.sidebar{display:flex;flex-direction:column}.side-head{padding:20px 18px 16px;display:flex;align-items:center;justify-content:space-between}.brand.small{font-size:21px}.brand.small .brand-mark{width:38px;height:38px;border-radius:13px;font-size:20px}.iconbtn{width:38px;height:38px;border:0;border-radius:12px;background:var(--panel2);color:var(--text);font-size:18px}.side-search{padding:0 14px 14px}.side-search input{margin:0}.section-label{font-size:11px;letter-spacing:1.2px;font-weight:800;color:var(--muted);padding:12px 18px 8px}.chat-list{overflow:auto;flex:1;padding:0 8px}.chat-row{display:flex;align-items:center;gap:11px;padding:11px 10px;border-radius:14px;cursor:pointer;margin:2px 0}.chat-row:hover,.chat-row.active{background:var(--panel2)}.avatar{width:43px;height:43px;border-radius:15px;flex-shrink:0;background:linear-gradient(135deg,#5968f4,#9b64eb);display:grid;place-items:center;color:white;font-weight:800;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.chat-meta{min-width:0;flex:1}.chat-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-preview{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.unread{background:var(--accent);color:white;border-radius:20px;padding:3px 7px;font-size:10px;font-weight:800}.side-foot{border-top:1px solid var(--line);padding:12px;display:flex;align-items:center;gap:10px}.me-info{min-width:0;flex:1}.me-info b{display:block;font-size:12px}.me-info span{font-size:11px;color:var(--muted)}
+.main{display:flex;flex-direction:column;position:relative}.welcome{height:100%;display:grid;place-items:center;text-align:center;padding:30px}.welcome-mark{width:86px;height:86px;border-radius:28px;background:linear-gradient(135deg,var(--accent),#9464ef);color:#fff;font-size:42px;font-weight:800;display:grid;place-items:center;margin:0 auto 20px;box-shadow:0 15px 35px #5865f233}.welcome h2{margin:0 0 8px}.welcome p{color:var(--muted);max-width:360px;line-height:1.6;font-size:14px}.room{display:flex;flex-direction:column;height:100%;min-height:0}.room-head{height:72px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line)}.room-title{font-weight:800}.room-sub{font-size:11px;color:var(--muted);margin-top:4px}.room-actions{margin-left:auto;display:flex;gap:8px}.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:12px}.dayline{text-align:center;color:var(--muted);font-size:11px;margin:4px 0 10px}.msg{display:flex;gap:9px;max-width:min(76%,620px);align-items:flex-end}.msg.mine{align-self:flex-end;flex-direction:row-reverse}.msg .avatar{width:30px;height:30px;border-radius:11px;font-size:11px}.msg-content{min-width:0}.msg-author{font-size:11px;font-weight:700;color:var(--accent);margin:0 0 5px 3px}.bubble{padding:11px 14px;border-radius:16px 16px 16px 5px;background:var(--panel2);font-size:13px;line-height:1.55;overflow-wrap:anywhere}.mine .bubble{background:var(--bubble);border-radius:16px 16px 5px 16px}.bubble img{display:block;max-width:min(320px,100%);border-radius:10px;margin-bottom:6px}.bubble a{color:var(--accent)}.msg-time{font-size:10px;color:var(--muted);margin:4px 5px 0}.mine .msg-time{text-align:right}.composer-wrap{border-top:1px solid var(--line);padding:13px 18px calc(13px + env(safe-area-inset-bottom))}.reply-preview{font-size:11px;color:var(--muted);padding:0 6px 9px}.composer{display:flex;gap:9px;align-items:center}.composer input{margin:0;flex:1}.send{width:46px;height:46px;border:0;border-radius:15px;background:var(--accent);color:#fff;font-size:19px}.attach{width:42px;height:42px;border:0;border-radius:14px;background:var(--panel2);color:var(--text);font-size:18px}.typing{height:16px;font-size:11px;color:var(--muted);padding:0 24px}
+.modal-back{position:fixed;inset:0;background:#080b1690;display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.modal h3{margin:0 0 10px}.modal-actions{display:flex;gap:8px;margin-top:12px}.modal-actions button{flex:1}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:12px}.toast{position:fixed;z-index:50;bottom:22px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:12px 18px;border-radius:13px;font-size:13px;box-shadow:0 10px 30px #0003;max-width:90vw}.mobile-back{display:none}.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px}
+@media(max-width:720px){#app{display:block;padding:0;height:100dvh}.sidebar,.main{position:absolute;inset:0;border:0;border-radius:0}.main{display:none}.main.show{display:flex}.sidebar.hide{display:none}.side-head{padding-top:calc(14px + env(safe-area-inset-top))}.mobile-back{display:grid}.room-head{padding:0 13px;height:64px}.messages{padding:15px 12px}.msg{max-width:88%}.composer-wrap{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}.auth-card{padding:27px 22px}}
+</style></head>
+<body>
+<section id="auth">
+ <div class="auth-card"><div class="brand"><div class="brand-mark">D</div>DESP</div>
+  <div id="loginForm"><h1>С возвращением</h1><p class="sub">Войди в свой аккаунт, чтобы продолжить общение.</p><input class="field" id="loginNick" placeholder="Ник (@username)" autocomplete="username"><input class="field" id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password"><button class="primary" id="loginBtn">Войти в DESP</button><div class="switch-auth">Впервые здесь? <button class="link" id="showRegister">Создать аккаунт</button></div></div>
+  <div id="registerForm" class="hidden"><h1>Создай аккаунт</h1><p class="sub">Твой ник станет адресом, по которому друзья смогут тебя найти.</p><input class="field" id="regName" placeholder="Как тебя зовут?" maxlength="40" autocomplete="name"><input class="field" id="regNick" placeholder="Уникальный ник (латиницей)" maxlength="24" autocomplete="username"><input class="field" id="regPass" type="password" placeholder="Пароль (минимум 8 символов)" autocomplete="new-password"><button class="primary" id="registerBtn">Зарегистрироваться</button><div class="switch-auth">Уже есть аккаунт? <button class="link" id="showLogin">Войти</button></div></div>
+ </div>
+</section>
+<section id="app" class="hidden">
+ <aside class="sidebar" id="sidebar"><div class="side-head"><div class="brand small"><div class="brand-mark">D</div>DESP</div><button class="iconbtn" id="newChatBtn" title="Новый чат">＋</button></div><div class="side-search"><input class="field" id="chatSearch" placeholder="⌕  Поиск чатов"></div><div class="section-label">СООБЩЕНИЯ</div><div class="chat-list" id="chatList"></div><div class="side-foot"><div class="avatar" id="myAvatar">D</div><div class="me-info"><b id="myName">Пользователь</b><span id="myNick">@user</span></div><button class="iconbtn" id="settingsBtn" title="Настройки">⚙</button></div></aside>
+ <main class="main" id="main"><div class="welcome" id="welcome"><div><div class="welcome-mark">D</div><h2>Добро пожаловать в DESP</h2><p>Выбери диалог слева или начни новый. Твои сообщения синхронизируются между устройствами.</p><button class="primary" style="max-width:210px" id="welcomeNew">＋ Новый диалог</button></div></div>
+ <div class="room hidden" id="room"><header class="room-head"><button class="iconbtn mobile-back" id="backBtn">‹</button><div class="avatar" id="roomAvatar">D</div><div><div class="room-title" id="roomTitle">Чат</div><div class="room-sub" id="roomSub">DESP</div></div><div class="room-actions"><button class="iconbtn" id="roomInfo" title="Информация">ⓘ</button></div></header><div class="messages" id="messages"></div><div class="typing" id="typing"></div><div class="composer-wrap"><div id="replyPreview" class="reply-preview hidden"></div><div class="composer"><input type="file" id="fileInput" class="hidden" accept="image/*,.pdf"><button class="attach" id="attachBtn" title="Прикрепить файл">＋</button><input class="field" id="messageInput" placeholder="Написать сообщение…" maxlength="4000"><button class="send" id="sendBtn">➤</button></div></div></div>
+ </main>
+</section>
+<div class="modal-back hidden" id="modalBack"><div class="modal" id="modal"></div></div><div id="toast" class="toast hidden"></div>
+<script src="/desp-crypto.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $=id=>document.getElementById(id);let token=localStorage.getItem('desp_token')||'',me=null,deviceId='',chats=[],active=null,socket=null,messages=[],reply=null,searchTimer=null,typingTimer=null,typingOff=null,onlineUsers=new Set();
+const api=async(url,opts={})=>{const headers={...(opts.headers||{})};if(token)headers.Authorization='Bearer '+token;if(opts.body instanceof FormData){}else if(opts.body){headers['Content-Type']='application/json';opts.body=JSON.stringify(opts.body)}const r=await fetch(url,{...opts,headers});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Ошибка запроса');return data};
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+function avatarHTML(u){const src=u?.avatar;return src?`<img src="${esc(src)}" alt="">`:esc((u?.name||u?.title||'D').slice(0,1).toUpperCase())}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function time(s){if(!s)return'';const d=new Date(s.replace(' ','T')+'Z');return isNaN(d)?'':d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function showAuth(register=false){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('loginForm').classList.toggle('hidden',register);$('registerForm').classList.toggle('hidden',!register)}
+async function enter(data){token=data.token;localStorage.setItem('desp_token',token);me=data.user;await boot()}
+async function openDeviceStore(){return new Promise((resolve,reject)=>{const req=indexedDB.open('desp-device-v1',2);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('identity'))req.result.createObjectStore('identity');if(!req.result.objectStoreNames.contains('conversationKeys'))req.result.createObjectStore('conversationKeys')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function deviceIdentity(userId){
+  const dbi=await openDeviceStore();
+  const read=()=>new Promise((resolve,reject)=>{const r=dbi.transaction('identity').objectStore('identity').get('keys:'+userId);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+  let saved=await read();
+  if(!saved){
+    // Private CryptoKeys are re-imported as non-exportable before persistence.
+    const agreement=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+    const signing=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+    const agreementPublicKey=await crypto.subtle.exportKey('jwk',agreement.publicKey);
+    const signingPublicKey=await crypto.subtle.exportKey('jwk',signing.publicKey);
+    const agreementPrivate=await crypto.subtle.exportKey('jwk',agreement.privateKey);
+    const signingPrivate=await crypto.subtle.exportKey('jwk',signing.privateKey);
+    const privateAgreementKey=await crypto.subtle.importKey('jwk',agreementPrivate,{name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);
+    const privateSigningKey=await crypto.subtle.importKey('jwk',signingPrivate,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+    saved={agreementPublicKey,signingPublicKey,privateAgreementKey,privateSigningKey};
+    await new Promise((resolve,reject)=>{const tx=dbi.transaction('identity','readwrite');tx.objectStore('identity').put(saved,'keys:'+userId);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+  }
+  dbi.close();return saved;
+}
+async function listConversationKeyEntries(prefix){
+  const dbi=await openDeviceStore();
+  return new Promise((resolve,reject)=>{const tx=dbi.transaction('conversationKeys','readonly'),store=tx.objectStore('conversationKeys');const keysReq=store.getAllKeys(),valuesReq=store.getAll();tx.oncomplete=()=>{dbi.close();const out=[];for(let i=0;i<keysReq.result.length;i++){const key=String(keysReq.result[i]);if(key.startsWith(prefix))out.push({storageKey:key,value:valuesReq.result[i]})}resolve(out)};tx.onerror=()=>{dbi.close();reject(tx.error)}});
+}
+async function conversationKeyStore(mode, key, value){
+  const dbi=await openDeviceStore();
+  return new Promise((resolve,reject)=>{const tx=dbi.transaction('conversationKeys',mode);const store=tx.objectStore('conversationKeys');let req;if(mode==='readonly')req=store.get(key);else req=store.put(value,key);if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}tx.oncomplete=()=>{dbi.close();if(mode!=='readonly')resolve(true)};tx.onerror=()=>{dbi.close();reject(tx.error)}});
+}
+function chatEpochContext(conversationId,epoch){return Number(epoch)>1?`conversation:${conversationId}|epoch:${epoch}`:`conversation:${conversationId}`}
+function attachmentEpochContext(conversationId,epoch,fileId){return Number(epoch)>1?`attachment:${conversationId}:${epoch}:${fileId}`:`attachment:${conversationId}:${fileId}`}
+async function publishMissingConversationEnvelopes(conversationId,key,roster){
+  const missing=roster.devices.filter(d=>!d.hasEnvelope);
+  if(!missing.length)return;
+  const envelopes=[];
+  for(const device of missing){const envelope=await DESPcrypto.wrapKeyForDevice(key,device.agreementPublicKey,`conversation:${conversationId}|epoch:${roster.epoch}|device:${device.id}`);envelopes.push({deviceId:device.id,envelope})}
+  await api(`/api/chats/${conversationId}/crypto/envelopes`,{method:'POST',body:{epoch:roster.epoch,envelopes}});
+}
+async function ensureConversationKey(conversationId,requestedEpoch=null){
+  const roster=await api(`/api/chats/${conversationId}/crypto/devices`);
+  const epoch=Number(requestedEpoch||roster.epoch);
+  if(!Number.isSafeInteger(epoch)||epoch<1||epoch>roster.epoch)throw new Error('Некорректная версия ключа чата');
+  const cacheKey=`${me.id}:${conversationId}:e${epoch}`;
+  let cached=await conversationKeyStore('readonly',cacheKey);
+  // Migrate the original v1.5-v1.7 local key slot into epoch 1 without discarding history.
+  if(!cached&&epoch===1){const legacy=await conversationKeyStore('readonly',`${me.id}:${conversationId}`);if(legacy){cached=legacy;await conversationKeyStore('readwrite',cacheKey,legacy)}}
+  if(epoch<roster.epoch){if(cached)return cached;throw new Error(`Не найден локальный ключ старой версии чата (${epoch}). Восстанови его из резервной копии.`)}
+  if(cached){if(roster.devices.some(d=>!d.hasEnvelope))await publishMissingConversationEnvelopes(conversationId,cached,roster);return cached;}
+  const identity=await deviceIdentity(me.id);
+  const own=await api(`/api/chats/${conversationId}/crypto/envelope`);
+  if(own.envelope&&Number(own.epoch)===epoch){
+    const key=await DESPcrypto.unwrapKeyForDevice(own.envelope,identity.privateAgreementKey,`conversation:${conversationId}|epoch:${epoch}|device:${deviceId}`);
+    await conversationKeyStore('readwrite',cacheKey,key);
+    if(roster.devices.some(d=>!d.hasEnvelope))await publishMissingConversationEnvelopes(conversationId,key,roster);
+    return key;
+  }
+  if(roster.hasAny)throw new Error('Для этого устройства ещё не передан актуальный ключ чата. Открой DESP на доверенном устройстве.');
+  const key=await DESPcrypto.generateConversationKey();
+  await publishMissingConversationEnvelopes(conversationId,key,roster);
+  const committed=await api(`/api/chats/${conversationId}/crypto/envelope`);
+  if(!committed.envelope||Number(committed.epoch)!==epoch)throw new Error('Сервер не подтвердил сохранение ключа чата');
+  const authoritative=await DESPcrypto.unwrapKeyForDevice(committed.envelope,identity.privateAgreementKey,`conversation:${conversationId}|epoch:${epoch}|device:${deviceId}`);
+  await conversationKeyStore('readwrite',cacheKey,authoritative);return authoritative;
+}
+async function syncConversationKeysToNewDevices(){
+  if(!chats.length)await loadChats();
+  let synced=0,failed=0;
+  for(const chat of chats){
+    try{
+      const key=await ensureConversationKey(chat.id);
+      const roster=await api(`/api/chats/${chat.id}/crypto/devices`);
+      if(roster.devices.some(d=>!d.hasEnvelope)){
+        await publishMissingConversationEnvelopes(chat.id,key,roster);
+        synced++;
+      }
+    }catch(e){failed++;console.warn('DESP key sync skipped for chat',chat.id,e.message)}
+  }
+  return {synced,failed};
+}
+async function decryptMessageForDisplay(message, key, conversationId){
+  const copy={...message};
+  if(!message.text){copy.text='';copy.replyText=null;return copy;}
+  try{const packet=JSON.parse(message.text);copy.text=await DESPcrypto.decryptText(key,packet,chatEpochContext(conversationId,message.keyEpoch||1));copy.e2ee=true}
+  catch{copy.text=typeof message.text==='string'&&!message.text.startsWith('{')?'Старое сообщение (отправлено до включения E2EE)':'Не удалось расшифровать сообщение на этом устройстве';copy.decryptError=true}
+  copy.replyText=null;return copy;
+}
+function currentDeviceLabel(){
+  if(/Android/i.test(navigator.userAgent))return 'Android · браузер';
+  if(/iPhone|iPad/i.test(navigator.userAgent))return 'iPhone/iPad · браузер';
+  if(/Windows/i.test(navigator.userAgent))return 'Windows · браузер';
+  if(/Macintosh/i.test(navigator.userAgent))return 'Mac · браузер';
+  return 'Браузер';
+}
+function base64Url(bytes){return btoa(Array.from(new Uint8Array(bytes),b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+let pairingPollTimer=null;
+async function showPendingDevicePairing(pairing){
+  $('auth').classList.add('hidden');$('app').classList.add('hidden');
+  modal(`<h3>Подтверди новое устройство</h3><p class="sub">Открой DESP на уже доверенном телефоне и отсканируй этот QR-код. Подключение действует 5 минут.</p><div id="pairQr" style="display:grid;place-items:center;min-height:270px;background:#fff;border-radius:16px;padding:8px"><span style="color:#555">Создаём QR-код…</span></div><p class="sub" id="pairStatus" style="text-align:center">Ожидаем подтверждения с доверенного устройства…</p><button class="secondary" id="cancelPairing" style="width:100%">Отмена</button>`);
+  $('cancelPairing').onclick=()=>{if(pairingPollTimer)clearInterval(pairingPollTimer);pairingPollTimer=null;localStorage.removeItem('desp_token');token='';closeModal();showAuth()};
+  try{const q=await api(`/api/device-pairings/${encodeURIComponent(pairing.pairingId)}/qr?secret=${encodeURIComponent(pairing.secret)}`);$('pairQr').innerHTML=`<img alt="QR-код для подтверждения устройства" src="${q.dataUrl}" style="width:250px;height:250px;max-width:100%">`}catch(e){$('pairQr').textContent=e.message}
+  if(pairingPollTimer)clearInterval(pairingPollTimer);
+  pairingPollTimer=setInterval(async()=>{
+    try{const state=await api(`/api/device-pairings/${encodeURIComponent(pairing.pairingId)}/status?secret=${encodeURIComponent(pairing.secret)}`);
+      if(state.status==='approved'){clearInterval(pairingPollTimer);pairingPollTimer=null;closeModal();toast('Устройство подтверждено');await boot()}
+      else if(state.status==='expired'){clearInterval(pairingPollTimer);pairingPollTimer=null;$('pairStatus').textContent='Время истекло. Обнови страницу и начни подключение заново.'}
+    }catch(e){clearInterval(pairingPollTimer);pairingPollTimer=null;$('pairStatus').textContent=e.message}
+  },2500);
+}
+async function registerThisDevice(){
+  if(!window.crypto?.subtle||!window.indexedDB)throw new Error('Этот браузер не поддерживает защищённое хранилище ключей');
+  const deviceStorageKey='desp_device_id_'+me.id;deviceId=localStorage.getItem(deviceStorageKey)||'';
+  if(!deviceId){deviceId=crypto.randomUUID();localStorage.setItem(deviceStorageKey,deviceId)}
+  const keys=await deviceIdentity(me.id);
+  const challenge=await api('/api/devices/challenge',{method:'POST',body:{deviceId}});
+  if(challenge.requiresApproval){
+    const pairing=await api('/api/device-pairings',{method:'POST',body:{deviceId,label:currentDeviceLabel(),agreementPublicKey:keys.agreementPublicKey,signingPublicKey:keys.signingPublicKey}});
+    await showPendingDevicePairing(pairing);return false;
+  }
+  const a=keys.agreementPublicKey,s=keys.signingPublicKey;const keyBinding=`${a.kty}.${a.crv}.${a.x}.${a.y}|${s.kty}.${s.crv}.${s.x}.${s.y}`;const signedText=`DESP_DEVICE_ENROLL_V2|${me.id}|${deviceId}|${challenge.nonce}|${keyBinding}`;
+  const signature=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keys.privateSigningKey,new TextEncoder().encode(signedText));
+  const enrolled=await api('/api/devices',{method:'POST',body:{id:deviceId,label:currentDeviceLabel(),agreementPublicKey:keys.agreementPublicKey,signingPublicKey:keys.signingPublicKey,challengeId:challenge.challengeId,proofSignature:base64Url(signature)}});
+  token=enrolled.token;localStorage.setItem('desp_token',token);return true;
+}
+async function handleIncomingPairRequest(){
+  const params=new URLSearchParams(location.search);const pairingId=params.get('pair'),secret=params.get('secret');
+  if(!pairingId||!secret)return;
+  history.replaceState({},document.title,location.pathname+location.hash);
+  try{
+    const request=await api(`/api/device-pairings/${encodeURIComponent(pairingId)}?secret=${encodeURIComponent(secret)}`);
+    modal(`<h3>Подключить устройство?</h3><p class="sub">Запрос на подключение нового устройства к твоему аккаунту DESP.</p><div style="padding:14px;border:1px solid var(--line);border-radius:14px;margin:12px 0"><b>${esc(request.label)}</b><div class="sub" style="margin:5px 0 0">ID: ${esc(request.deviceId)}</div><div class="sub" style="margin:5px 0 0">Запрос действует до ${esc(request.expiresAt)} UTC</div></div><p class="sub">Если ты сам начал это подключение, подтверди его. Не одобряй неизвестные устройства.</p><button class="primary" id="approvePair">Подтвердить устройство</button><div class="modal-actions"><button class="secondary" id="declinePair">Не подключать</button></div>`);
+    $('declinePair').onclick=closeModal;
+    $('approvePair').onclick=async()=>{
+      $('approvePair').disabled=true;
+      try{
+        const keys=await deviceIdentity(me.id),a=request.agreementPublicKey,s=request.signingPublicKey;
+        const keyBinding=`${a.kty}.${a.crv}.${a.x}.${a.y}|${s.kty}.${s.crv}.${s.x}.${s.y}`;
+        const signedText=`DESP_DEVICE_PAIR_APPROVE_V2|${me.id}|${request.pairingId}|${request.deviceId}|${request.nonce}|${keyBinding}`;
+        const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keys.privateSigningKey,new TextEncoder().encode(signedText));
+        await api(`/api/device-pairings/${encodeURIComponent(pairingId)}/approve`,{method:'POST',body:{secret,proofSignature:base64Url(sig)}});
+        closeModal();loadDeviceList();toast('Устройство подтверждено. Передаём ключи чатов…');
+        try{const sync=await syncConversationKeysToNewDevices();toast(`Устройство подключено · ключи переданы: ${sync.synced}${sync.failed?` · не удалось синхронизировать: ${sync.failed}`:''}`)}
+        catch(syncError){console.warn('DESP device key sync failed:',syncError);toast('Устройство подключено, но синхронизация ключей не завершилась. Открой чаты на доверенном устройстве ещё раз.')}
+      }catch(e){$('approvePair').disabled=false;toast(e.message)}
+    };
+  }catch(e){toast('Не удалось проверить запрос: '+e.message)}
+}
+async function boot(){try{const d=await api('/api/me');me=d.user;const enrolled=await registerThisDevice();if(!enrolled)return;$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('myName').textContent=me.name;$('myNick').textContent='@'+me.username;$('myAvatar').innerHTML=avatarHTML(me);await loadChats();connectSocket();await handleIncomingPairRequest();}catch(e){console.error('DESP boot:',e);if(!String(e.message).includes('Сначала подтвердите')){localStorage.removeItem('desp_token');token='';showAuth()}toast(e.message)}}
+async function loadChats(){const d=await api('/api/chats');chats=d.chats;renderChats()}
+function renderChats(){const q=$('chatSearch').value.toLowerCase();$('chatList').innerHTML='';chats.filter(c=>(c.title+' '+c.username).toLowerCase().includes(q)).forEach(c=>{const el=document.createElement('div');el.className='chat-row'+(active?.id===c.id?' active':'');el.innerHTML=`<div class="avatar">${avatarHTML({name:c.title,avatar:c.avatar})}</div><div class="chat-meta"><div class="chat-name">${esc(c.type==='group'?'▣ ':'')}${esc(c.title)}</div><div class="chat-preview">${esc(c.lastMessage?.text|| (c.lastMessage?.attachment?'Вложение':'Начните общение'))}</div></div>${c.unread?`<span class="unread">${c.unread}</span>`:''}`;el.onclick=()=>openChat(c);$('chatList').appendChild(el)})}
+function connectSocket(){if(socket)socket.disconnect();socket=io({auth:{token},transports:['websocket','polling']});socket.on('connect',()=>{document.title='DESP · Онлайн';if(active)socket.emit('join-chat',{conversationId:active.id})});socket.on('disconnect',()=>document.title='DESP · Переподключение');socket.on('message:new',async m=>{if(active?.id===m.conversationId){try{const key=await ensureConversationKey(m.conversationId,m.keyEpoch||1);messages.push(await decryptMessageForDisplay(m,key,m.conversationId));renderMessages();markRead()}catch(e){toast(e.message)}}const c=chats.find(x=>x.id===m.conversationId);if(c){c.lastMessage={text:'Зашифрованное сообщение',attachment:null,time:m.time,id:m.id};if(active?.id!==m.conversationId)c.unread=(c.unread||0)+1;chats.sort((a,b)=>(b.lastMessage?.id||0)-(a.lastMessage?.id||0));renderChats()}else loadChats()});socket.on('chat:added',d=>{socket.emit('join-chat',{conversationId:d.conversationId});loadChats()});socket.on('chat:removed',d=>{if(active?.id===d.conversationId){active=null;messages=[];$('room').classList.add('hidden');$('welcome').classList.remove('hidden');toast('Тебя удалили из этой группы.')}loadChats()});socket.on('chat:key-rotated',d=>{if(active?.id===d.conversationId){toast('Состав группы изменился. Создатель обновляет ключи.');openChat(active)}loadChats()});socket.on('chat:key-ready',d=>{if(active?.id===d.conversationId)openChat(active)});socket.on('message:deleted',d=>{if(active?.id===d.conversationId){messages=messages.filter(m=>m.id!==d.messageId);renderMessages()}loadChats()});socket.on('presence',d=>{if(d.online)onlineUsers.add(d.userId);else onlineUsers.delete(d.userId);if(active)updateRoomSub()});socket.on('typing',d=>{if(active?.id===d.conversationId&&d.userId!==me.id)$('typing').textContent=d.typing?'Собеседник печатает…':''})}
+async function openChat(c){active=c;reply=null;$('replyPreview').classList.add('hidden');$('welcome').classList.add('hidden');$('room').classList.remove('hidden');$('main').classList.add('show');$('sidebar').classList.add('hide');$('roomTitle').textContent=c.title;$('roomAvatar').innerHTML=avatarHTML({name:c.title,avatar:c.avatar});updateRoomSub();$('messages').innerHTML='<div class="dayline">Подготавливаем защищённый чат…</div>';socket?.emit('join-chat',{conversationId:c.id});try{const d=await api(`/api/chats/${c.id}/messages`);if(active?.id!==c.id)return;const roster=await api(`/api/chats/${c.id}/crypto/devices`);const epochs=[...new Set([...d.messages.map(m=>Number(m.keyEpoch||1)),Number(roster.epoch)])];const keys=new Map();for(const epoch of epochs)keys.set(epoch,await ensureConversationKey(c.id,epoch));messages=await Promise.all(d.messages.map(m=>decryptMessageForDisplay(m,keys.get(Number(m.keyEpoch||1)),c.id)));renderMessages();await markRead();c.unread=0;renderChats();$('roomSub').textContent=(c.type==='group'?'Группа':'Личный чат')+' · E2EE'}catch(e){$('messages').innerHTML='<div class="dayline">'+esc(e.message)+'</div>';toast(e.message)}}
+function updateRoomSub(){if(!active)return;$('roomSub').innerHTML=active.type==='group'?`${active.members?.length||1} участников`:`<span class="status-dot"></span>${active.username?'@'+esc(active.username):'Личный диалог'}`}
+function renderMessages(){const box=$('messages');box.innerHTML='';messages.forEach(m=>{const mine=m.senderId===me.id;const row=document.createElement('div');row.className='msg'+(mine?' mine':'');const sender=active.type==='group'&&!mine?`<div class="msg-author">${esc(m.senderName)}</div>`:'';let att='';if(m.attachment){try{const a=JSON.parse(m.attachment);att=`<div><button class="secondary file-download" data-file-id="${esc(a.fileId)}" style="margin:4px 0;padding:7px 10px">📎 Зашифрованное вложение</button></div>`}catch{att='<div>📎 Старое вложение недоступно</div>'}};row.innerHTML=`<div class="avatar">${esc((m.senderName||'D').slice(0,1).toUpperCase())}</div><div class="msg-content">${sender}<div class="bubble">${m.replyText?`<div style="border-left:2px solid var(--accent);padding-left:8px;margin-bottom:6px;color:var(--muted);font-size:11px">${esc(m.replyText)}</div>`:''}${att}${m.text?esc(m.text).replace(/\n/g,'<br>'):''}</div><div class="msg-time">${time(m.time)} ${mine?'· ✓':''}</div></div>`;row.addEventListener('contextmenu',e=>{e.preventDefault();messageMenu(m)});row.addEventListener('click',()=>{if(mine&&window.matchMedia('(pointer:coarse)').matches)messageMenu(m)});box.appendChild(row)});box.querySelectorAll('.file-download').forEach(btn=>btn.onclick=()=>downloadEncryptedFile(btn.dataset.fileId));box.scrollTop=box.scrollHeight}
+async function markRead(){if(!active)return;try{await api(`/api/chats/${active.id}/read`,{method:'POST'});active.unread=0;renderChats()}catch{}}
+async function sendMessage(){const input=$('messageInput'),text=input.value.trim();if(!text||!active)return;input.value='';try{const key=await ensureConversationKey(active.id);const epoch=(await api(`/api/chats/${active.id}/crypto/devices`)).epoch;const packet=await DESPcrypto.encryptText(key,text,chatEpochContext(active.id,epoch));await api(`/api/chats/${active.id}/messages`,{method:'POST',body:{text:JSON.stringify(packet),replyTo:reply?.id||null}});reply=null;$('replyPreview').classList.add('hidden')}catch(e){input.value=text;toast(e.message)}}
+async function uploadFile(file){
+  if(!file||!active)return;
+  if(file.size>8*1024*1024){toast('Максимальный размер файла — 8 МБ');return;}
+  try{
+    const conversationId=active.id,key=await ensureConversationKey(conversationId),epoch=(await api(`/api/chats/${conversationId}/crypto/devices`)).epoch;
+    const encrypted=await DESPcrypto.encryptBytes(key,new Uint8Array(await file.arrayBuffer()),chatEpochContext(conversationId,epoch));
+    const form=new FormData();form.append('file',new Blob([encrypted.ciphertext],{type:'application/octet-stream'}),'encrypted.bin');
+    const uploaded=await api(`/api/chats/${conversationId}/upload`,{method:'POST',body:form});
+    const metaPacket=await DESPcrypto.encryptText(key,JSON.stringify({name:file.name,type:file.type||'application/octet-stream',size:file.size}),attachmentEpochContext(conversationId,epoch,uploaded.fileId));
+    await api(`/api/chats/${conversationId}/messages`,{method:'POST',body:{text:'',attachment:JSON.stringify({fileId:uploaded.fileId,iv:base64Url(encrypted.iv),metaPacket})}});
+    toast('Зашифрованный файл отправлен');
+  }catch(e){toast('Не удалось отправить файл: '+e.message)}finally{$('fileInput').value=''}
+}
+async function downloadEncryptedFile(fileId){
+  try{
+    const conversationId=active.id;
+    const response=await fetch(`/api/chats/${conversationId}/files/${encodeURIComponent(fileId)}`,{headers:{Authorization:'Bearer '+token}});
+    if(!response.ok)throw new Error('Не удалось получить файл');
+    const cipher=new Uint8Array(await response.arrayBuffer());
+    const attachmentMessage=messages.find(m=>{try{return JSON.parse(m.attachment||'{}').fileId===fileId}catch{return false}});
+    if(!attachmentMessage)throw new Error('Не найдены метаданные вложения');
+    const descriptor=JSON.parse(attachmentMessage.attachment),epoch=Number(attachmentMessage.keyEpoch||1),key=await ensureConversationKey(conversationId,epoch);
+    const meta=JSON.parse(await DESPcrypto.decryptText(key,descriptor.metaPacket,attachmentEpochContext(conversationId,epoch,fileId)));
+    const ivBytes=Uint8Array.from(atob(descriptor.iv.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const plain=await DESPcrypto.decryptBytes(key,{iv:ivBytes,ciphertext:cipher},chatEpochContext(conversationId,epoch));
+    const blob=new Blob([plain],{type:meta.type||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=meta.name||'desp-file';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }catch(e){toast('Не удалось расшифровать файл: '+e.message)}
+}
+
+
+function groupInfoModal(){
+  if(!active||active.type!=='group'){toast('Личный диалог DESP');return}
+  const owner=Number(active.createdBy)===Number(me.id);
+  modal(`<h3>${esc(active.title)}</h3><p class="sub">${active.members.length} участников · создатель управляет составом группы</p><div id="groupMemberList"></div><div class="modal-actions"><button class="secondary" id="groupInfoClose">Закрыть</button></div>`);
+  $('groupInfoClose').onclick=closeModal;
+  $('groupMemberList').innerHTML=active.members.map(m=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)"><div style="flex:1"><b>${esc(m.display_name)}</b><div class="sub" style="margin:2px 0 0">@${esc(m.username)}${Number(m.id)===Number(active.createdBy)?' · создатель':''}</div></div>${owner&&Number(m.id)!==Number(me.id)?`<button class="secondary" data-remove-member="${Number(m.id)}" style="padding:7px;color:var(--danger)">Удалить</button>`:''}</div>`).join('');
+  $('groupMemberList').querySelectorAll('[data-remove-member]').forEach(btn=>btn.onclick=async()=>{
+    const member=active.members.find(m=>Number(m.id)===Number(btn.dataset.removeMember));
+    if(!member||!confirm(`Удалить @${member.username} из группы? Ключи будут обновлены, новые сообщения ему станут недоступны.`))return;
+    try{
+      const result=await api(`/api/chats/${active.id}/members/${member.id}`,{method:'DELETE'});
+      active=result.chat;await loadChats();
+      // The creator is the only party allowed to establish the first envelope in the new epoch.
+      await ensureConversationKey(active.id,result.keyEpoch);
+      closeModal();await openChat(active);toast('Участник удалён. Ключ группы обновлён.');
+    }catch(e){toast(e.message+' Если ротация не завершилась, открой эту группу снова с устройства создателя.')}
+  });
+}
+
+function messageMenu(m){const canDelete=m.senderId===me.id;modal(`<h3>Сообщение</h3><button class="secondary" id="replyAction" style="width:100%">↩ Ответить</button>${canDelete?'<button class="secondary" id="deleteAction" style="width:100%;margin-top:8px;color:var(--danger)">Удалить у всех</button>':''}<div class="modal-actions"><button class="secondary" id="closeModal">Закрыть</button></div>`);$('replyAction').onclick=()=>{reply=m;$('replyPreview').textContent='Ответ на: '+(m.text||'вложение');$('replyPreview').classList.remove('hidden');closeModal();$('messageInput').focus()};if(canDelete)$('deleteAction').onclick=async()=>{try{await api(`/api/chats/${active.id}/messages/${m.id}`,{method:'DELETE'});closeModal()}catch(e){toast(e.message)}};$('closeModal').onclick=closeModal}
+function modal(html){$('modal').innerHTML=html;$('modalBack').classList.remove('hidden')}function closeModal(){$('modalBack').classList.add('hidden')}
+function newChatModal(){modal(`<h3>Новый диалог</h3><p class="sub">Найди пользователя по нику и начни переписку.</p><input class="field" id="userLookup" placeholder="@ник пользователя"><div id="userResults"></div><button class="secondary" id="makeGroup" style="width:100%;margin-top:10px">＋ Создать группу</button><div class="modal-actions"><button class="secondary" id="cancelModal">Отмена</button></div>`);$('cancelModal').onclick=closeModal;$('makeGroup').onclick=groupModal;$('userLookup').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(searchUsers,250)};$('userLookup').focus()}
+function groupModal(){modal(`<h3>Новая группа</h3><p class="sub">Укажи название и ники участников через запятую. Можно оставить список пустым и пригласить людей позже.</p><input class="field" id="groupTitle" placeholder="Название группы" maxlength=60><input class="field" id="groupUsers" placeholder="@ник1, @ник2"><button class="primary" id="createGroup">Создать группу</button><div class="modal-actions"><button class="secondary" id="backToNewChat">Назад</button></div>`);$('backToNewChat').onclick=newChatModal;$('createGroup').onclick=createGroup}
+async function createGroup(){try{const title=$('groupTitle').value.trim();const names=$('groupUsers').value.split(',').map(x=>x.trim().replace(/^@/,'').toLowerCase()).filter(Boolean);const userIds=[];for(const username of names){const d=await api('/api/users/search?q='+encodeURIComponent(username));const u=d.users.find(x=>x.username.toLowerCase()===username);if(!u)throw new Error('Не найден пользователь @'+username);userIds.push(u.id)}const d=await api('/api/chats/group',{method:'POST',body:{title,userIds}});closeModal();await loadChats();const c=chats.find(x=>x.id===d.chat.id)||d.chat;await openChat(c)}catch(e){toast(e.message)}}
+async function searchUsers(){const q=$('userLookup').value.trim();if(q.length<2){$('userResults').innerHTML='';return}try{const d=await api('/api/users/search?q='+encodeURIComponent(q));$('userResults').innerHTML=d.users.length?d.users.map(u=>`<button class="chat-row" data-username="${esc(u.username)}" style="width:100%;border:0;background:var(--panel2);text-align:left;margin-top:6px"><div class="avatar">${avatarHTML(u)}</div><div class="chat-meta"><div class="chat-name">${esc(u.name)}</div><div class="chat-preview">@${esc(u.username)} · ${esc(u.despId||'')}</div></div><span>›</span></button>`).join():'<p class="sub">Никого не нашли. Проверь написание.</p>';$('userResults').querySelectorAll('[data-username]').forEach(b=>b.onclick=()=>startDirect(b.dataset.username))}catch(e){toast(e.message)}}
+async function startDirect(username){try{const d=await api('/api/chats/direct',{method:'POST',body:{username}});closeModal();await loadChats();const c=chats.find(x=>x.id===d.chat.id)||d.chat;await openChat(c)}catch(e){toast(e.message)}}
+async function exportRecoveryBackup(){
+  try{
+    const passphrase=prompt('Придумай пароль резервной копии (минимум 12 символов). Он не отправляется на сервер:');
+    if(passphrase===null)return;
+    if(passphrase.length<12)throw new Error('Пароль резервной копии должен содержать минимум 12 символов');
+    if(!chats.length)await loadChats();
+    const keys=[];let skipped=0;
+    for(const chat of chats){
+      const prefix=`${me.id}:${chat.id}:e`,storedEntries=await listConversationKeyEntries(prefix);
+      if(!storedEntries.length&&Number(chat.keyEpoch||1)===1){const legacy=await conversationKeyStore('readonly',`${me.id}:${chat.id}`);if(legacy)storedEntries.push({storageKey:`${prefix}1`,value:legacy})}
+      if(!storedEntries.some(x=>x.storageKey===`${prefix}${Number(chat.keyEpoch||1)}`)){
+        try{const current=await ensureConversationKey(chat.id);storedEntries.push({storageKey:`${prefix}${Number(chat.keyEpoch||1)}`,value:current})}catch{skipped++}
+      }
+      for(const entry of storedEntries){const match=entry.storageKey.match(/:e(\d+)$/);if(!match)continue;const raw=await crypto.subtle.exportKey('raw',entry.value);keys.push({conversationId:chat.id,keyEpoch:Number(match[1]),key:base64Url(raw)})}
+    }
+    if(!keys.length)throw new Error('Пока нет сохранённых ключей E2EE для резервной копии. Старые чаты до включения шифрования не содержат ключей.');
+    const backup=await DESPcrypto.createRecoveryBackup({userId:me.id,despId:me.despId,keys},passphrase);
+    const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`DESP-recovery-${me.despId||me.id}.despbackup`;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    toast(`Копия создана · ключей: ${keys.length}${skipped?` · без E2EE пропущено: ${skipped}`:''}`);
+  }catch(e){toast(e.message)}
+}
+async function importRecoveryBackup(file){
+  try{
+    if(!file)throw new Error('Выбери файл резервной копии');
+    if(file.size>2*1024*1024)throw new Error('Файл резервной копии слишком большой');
+    const passphrase=prompt('Введи пароль резервной копии:');if(passphrase===null)return;
+    const payload=await DESPcrypto.openRecoveryBackup(JSON.parse(await file.text()),passphrase);
+    if(Number(payload.userId)!==Number(me.id)||payload.despId!==me.despId)throw new Error('Эта резервная копия принадлежит другому аккаунту DESP');
+    let restored=0;
+    for(const item of payload.keys){
+      const id=Number(item.conversationId);
+      if(!Number.isSafeInteger(id)||id<1||typeof item.key!=='string')continue;
+      const raw=Uint8Array.from(atob(item.key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+      if(raw.length!==32)continue;
+      const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},true,['encrypt','decrypt']);raw.fill(0);
+      await conversationKeyStore('readwrite',`${me.id}:${id}:e${Number(item.keyEpoch||1)}`,key);restored++;
+    }
+    toast(`Восстановлено ключей чатов: ${restored}. Перезагрузи список чатов.`);
+  }catch(e){toast('Не удалось восстановить копию: '+e.message)}
+}
+async function loadDeviceList(){try{const d=await api('/api/devices');const root=$('deviceList');if(!root)return;root.innerHTML=d.devices.length?d.devices.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><div style="flex:1;min-width:0"><b>${esc(x.label)}</b><div style="font-size:10px;color:var(--muted)">Добавлено: ${esc(x.created_at)} ${x.id===deviceId?' · Это устройство':''}</div></div>${x.id===deviceId?'<span style="font-size:10px;color:var(--accent)">Это устройство</span>':`<button class="secondary" data-revoke-device="${esc(x.id)}" style="padding:6px 9px;color:var(--danger)">Отключить</button>`}</div>`).join(''):'Устройств пока нет';root.querySelectorAll('[data-revoke-device]').forEach(b=>b.onclick=async()=>{if(!confirm('Отключить это устройство? Оно потеряет доступ к DESP на сервере.'))return;try{const result=await api('/api/devices/'+encodeURIComponent(b.dataset.revokeDevice),{method:'DELETE'});toast(`Устройство отключено · обновляем ключи в чатах: ${result.rotatedChats||0}`);await syncConversationKeysToNewDevices();if(active)await openChat(active);loadDeviceList()}catch(e){toast(e.message)}})}catch(e){const root=$('deviceList');if(root)root.textContent=e.message}}
+function settingsModal(){modal(`<h3>Настройки DESP</h3><div style="display:flex;align-items:center;gap:12px;margin:14px 0"><div class="avatar" id="profileAvatar">${avatarHTML(me)}</div><div><b>${esc(me.name)}</b><div class="sub" style="margin:3px 0">@${esc(me.username)}</div><div class="sub" style="margin:3px 0;font-weight:700;color:var(--accent)">${esc(me.despId||'DESP ID создаётся…')}</div></div></div><input class="field" id="profileName" value="${esc(me.name)}" maxlength="40" placeholder="Имя"><input class="field" id="profileBio" value="${esc(me.bio||'')}" maxlength="160" placeholder="О себе"><label class="sub">Фото профиля <input type="file" id="avatarUpload" accept="image/*" style="display:block;margin-top:7px"></label><button class="primary" id="saveProfile">Сохранить</button><div style="margin-top:16px"><b>Устройства аккаунта</b><div class="sub" style="margin:5px 0 8px">Каждое новое устройство должно получить подтверждение с уже доверенного устройства через QR-код. Подтверждение подписывается ключом доверенного устройства. Приватные ключи остаются на своих устройствах.</div><div id="deviceList" class="sub">Загрузка устройств…</div></div><div style="margin-top:14px"><b>Резервная копия ключей</b><div class="sub" style="margin:5px 0 8px">Копия содержит ключи переписок, зашифрованные отдельным паролем. Сохрани файл и пароль отдельно. Потеря обоих означает потерю возможности восстановить историю.</div><button class="secondary" id="exportRecovery" style="width:100%">Создать зашифрованную копию</button><label class="secondary" style="display:block;text-align:center;padding:10px;margin-top:7px;cursor:pointer">Восстановить из копии<input id="importRecovery" type="file" accept=".despbackup,application/json" style="display:none"></label></div><button class="secondary" id="themeBtn" style="width:100%;margin-top:8px">${document.body.classList.contains('dark')?'☀ Светлая тема':'☾ Тёмная тема'}</button><button class="secondary" id="logoutBtn" style="width:100%;margin-top:8px;color:var(--danger)">Выйти из аккаунта</button><div class="modal-actions"><button class="secondary" id="closeSettings">Закрыть</button></div>`);$('closeSettings').onclick=closeModal;loadDeviceList();$('exportRecovery').onclick=exportRecoveryBackup;$('importRecovery').onchange=e=>{const f=e.target.files[0];importRecoveryBackup(f);e.target.value=''};$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('desp_theme',document.body.classList.contains('dark')?'dark':'light');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Светлая тема':'☾ Тёмная тема'};$('saveProfile').onclick=saveProfile;$('logoutBtn').onclick=()=>{localStorage.removeItem('desp_token');token='';socket?.disconnect();me=null;active=null;showAuth();closeModal()}}
+async function saveProfile(){try{const d=await api('/api/me',{method:'PATCH',body:{name:$('profileName').value,bio:$('profileBio').value}});me=d.user;const f=$('avatarUpload').files[0];if(f){const fd=new FormData();fd.append('file',f);const a=await api('/api/me/avatar',{method:'POST',body:fd});me=a.user} $('myName').textContent=me.name;$('myNick').textContent='@'+me.username;$('myAvatar').innerHTML=avatarHTML(me);closeModal();toast('Профиль обновлён')}catch(e){toast(e.message)}}
+$('loginBtn').onclick=async()=>{try{const d=await api('/api/auth/login',{method:'POST',body:{username:$('loginNick').value,password:$('loginPass').value}});await enter(d)}catch(e){toast(e.message)}};$('registerBtn').onclick=async()=>{try{const d=await api('/api/auth/register',{method:'POST',body:{name:$('regName').value,username:$('regNick').value,password:$('regPass').value}});await enter(d)}catch(e){toast(e.message)}};$('showRegister').onclick=()=>showAuth(true);$('showLogin').onclick=()=>showAuth(false);$('newChatBtn').onclick=$('welcomeNew').onclick=newChatModal;$('settingsBtn').onclick=settingsModal;$('chatSearch').oninput=renderChats;$('sendBtn').onclick=sendMessage;$('messageInput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}};$('attachBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{uploadFile(e.target.files[0]);e.target.value=''};$('backBtn').onclick=()=>{$('sidebar').classList.remove('hide');$('main').classList.remove('show')};$('roomInfo').onclick=groupInfoModal;$('messageInput').oninput=()=>{if(!active||!socket)return;socket.emit('typing',{conversationId:active.id,typing:true});clearTimeout(typingTimer);typingTimer=setTimeout(()=>socket.emit('typing',{conversationId:active.id,typing:false}),900)};$('modalBack').onclick=e=>{if(e.target===$('modalBack'))closeModal()};document.body.classList.toggle('dark',localStorage.getItem('desp_theme')==='dark');
+if(token)boot();else showAuth();
+</script></body></html>
