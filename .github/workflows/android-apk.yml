@@ -1,0 +1,62 @@
+
+name: Build DESP Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'HTTPS address of the deployed DESP server'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Unpack DESP source archive
+        run: |
+          set -euo pipefail
+          archive="$(find . -maxdepth 2 -type f -iname 'DESP_Android_project_v1.zip' -print -quit)"
+          if [ -z "$archive" ]; then
+            echo 'DESP_Android_project_v1.zip was not found.' >&2
+            exit 1
+          fi
+          mkdir -p source
+          unzip -q "$archive" -d source
+          test -f source/DESP/android/app/build.gradle.kts
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: source/DESP/android
+        env:
+          DESP_SERVER_URL: ${{ inputs.server_url }}
+        run: |
+          if [[ ! "$DESP_SERVER_URL" =~ ^https:// ]]; then
+            echo 'The server address must start with https://' >&2
+            exit 1
+          fi
+          gradle :app:assembleDebug -PDESP_SERVER_URL="$DESP_SERVER_URL"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DESP-Android-debug-APK
+          path: source/DESP/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
